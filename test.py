@@ -56,12 +56,15 @@ async def check_feed():
 
             if last_seen_id is None:
                 last_seen_id = current_id
-                return 
-
-
-            if current_id == last_seen_id:
-                print("No new updates")
+                timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                print(f"[{timestamp}] Product: OpenAI API")
+                print(f"Status: {latest.title}")
+                print("-" * 50)
                 return
+                
+
+
+            
 
             
             if current_id != last_seen_id:
@@ -78,9 +81,14 @@ async def check_feed():
 
                 print("-" * 50)
 
+            else:
+                print("No new updates")
+                return
+
 async def watcher():
 
         while True:
+            print("Checking for updates...")
 
             await check_feed()
 
