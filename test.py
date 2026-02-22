@@ -2,9 +2,10 @@ import asyncio
 import aiohttp 
 import feedparser
 from datetime import datetime
+from fastapi import FastAPI
 FEED_URL = "https://status.openai.com/history.rss"
 
-
+app = FastAPI()
 
 last_seen_id = None
 etag = None
@@ -96,8 +97,16 @@ async def watcher():
 
             await asyncio.sleep(300)
 
-if __name__ == "__main__":
-        asyncio.run(watcher())
+
+@app.on_event("startup")
+async def startup_event():
+    asyncio.create_task(watcher())
+
+@app.get("/")
+async def health():
+    return {"status": "running"}
+
+
                 
 
 
