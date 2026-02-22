@@ -4,6 +4,8 @@ import feedparser
 from datetime import datetime
 FEED_URL = "https://status.openai.com/history.rss"
 
+
+
 last_seen_id = None
 etag = None
 last_modified = None
